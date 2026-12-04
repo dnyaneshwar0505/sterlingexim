@@ -1,22 +1,32 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
   ShieldCheck,
   CheckCircle2,
   FileText,
-  Scale,
   Sparkles,
   Layers,
   ArrowRight,
   Download,
 } from 'lucide-react';
-import { companyConfig } from '@/data/company';
+import JsonLd from '@/components/JsonLd';
+import { buildBreadcrumbJsonLd } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Quality & Product Documentation — STERLING EXIM',
+export const metadata: Metadata = {
+  title: 'Quality & Product Documentation Standards',
   description:
-    'Learn about our transparent quality inspection protocols, 100% cotton fiber verification, GSM testing, and export documentation standards.',
+    'Learn about STERLING EXIM quality inspection protocols: 100% cotton fiber verification, calibrated 400/500 GSM testing, colorfastness audits, and export documentation.',
+  alternates: {
+    canonical: '/quality',
+  },
+  openGraph: {
+    title: 'Quality & Product Documentation Standards | STERLING EXIM',
+    description:
+      'Disciplined 5-stage towel quality inspection protocol and international export documentation compliance.',
+    url: '/quality',
+  },
 };
 
 const inspectionSteps = [
@@ -55,6 +65,12 @@ const inspectionSteps = [
 export default function QualityPage() {
   return (
     <div className="bg-[#F8F6F1] py-12 sm:py-20">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Quality & Documentation', path: '/quality' },
+        ])}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center space-x-2 text-xs text-[#8E7F6C] mb-8">

@@ -5,37 +5,44 @@ import Footer from '@/components/Footer';
 import { QuoteProvider } from '@/context/QuoteContext';
 import QuoteDrawer from '@/components/QuoteDrawer';
 import WhatsAppFloatingButton from '@/components/WhatsAppFloatingButton';
+import JsonLd from '@/components/JsonLd';
+import {
+  SITE_URL,
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+} from '@/lib/seo';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://sterlingexim.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'STERLING EXIM — Premium International Towel Sourcing & Export',
+    default: 'STERLING EXIM — 100% Cotton Towel Exporter & Wholesale Supplier India',
     template: '%s | STERLING EXIM',
   },
   description:
-    'STERLING EXIM is an international towel trade and export specialist supplying 100% cotton bath towels, luxury dobby collections, and commercial terry linens for wholesale, hospitality, and global distributors.',
+    'STERLING EXIM is an international 100% cotton towel exporter and B2B wholesale supplier from India offering 400 GSM, 500 GSM, and luxury dobby hotel bath towels for global importers and distributors.',
   keywords: [
-    'towel supplier',
-    'wholesale towels',
-    'bulk towel orders',
-    'bath towel export',
-    'hotel towel supplier',
-    'cotton terry towels',
-    '400 gsm bath towels',
-    '500 gsm luxury towels',
-    'textile trading company',
+    'towel exporter India',
+    '100% cotton bath towel supplier',
+    'wholesale bath towels India',
+    'bulk hotel towels supplier',
+    '400 gsm bath towel wholesale',
+    '500 gsm luxury spa towels',
+    'terry towel export company Pune',
+    'B2B cotton towel sourcing',
+    'private label towels manufacturer India',
     'sterling exim',
   ],
   authors: [{ name: 'STERLING EXIM' }],
   creator: 'STERLING EXIM',
+  publisher: 'STERLING EXIM',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://sterlingexim.com',
+    url: SITE_URL,
     siteName: 'STERLING EXIM',
-    title: 'STERLING EXIM — Premium International Towel Sourcing & Export',
+    title: 'STERLING EXIM — 100% Cotton Towel Exporter & Wholesale Supplier',
     description:
-      'Connecting global B2B buyers with premium 100% cotton bath towels, hotel linens, and customizable export orders.',
+      'Connecting global B2B buyers with verified 100% cotton bath towels, hotel linens, and customizable container export orders from India.',
     images: [
       {
         url: '/images/hero/hero-maroon-stack.jpg',
@@ -49,12 +56,18 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'STERLING EXIM — International Towel Sourcing & Export',
     description:
-      'Premium 100% cotton bath towels, hotel collections, and international trade supply.',
+      'Premium 100% cotton bath towels, hotel collections, and international B2B trade supply.',
     images: ['/images/hero/hero-maroon-stack.jpg'],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
 };
 
@@ -77,6 +90,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/images/logo/sterling-exim-symbol.png" />
       </head>
       <body className="min-h-screen flex flex-col bg-[#0E0F0E] text-[#F5F5F7] antialiased">
+        <JsonLd data={[buildOrganizationJsonLd(), buildWebsiteJsonLd()]} />
         <QuoteProvider>
           <Header />
           <main className="flex-1">{children}</main>

@@ -1,52 +1,72 @@
 import { MetadataRoute } from 'next';
 import { products } from '@/data/products';
+import { getPublishedProducts } from '@/lib/productStore';
+import { SITE_URL } from '@/lib/seo';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://sterlingexim.com';
-  const buildDate = new Date('2026-10-28T00:00:00.000Z');
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const now = new Date();
 
-  const productRoutes = products.map((product) => ({
-    url: `${baseUrl}/products/${product.slug}`,
-    lastModified: buildDate,
-    changeFrequency: 'weekly' as const,
-    priority: 0.8,
+  let productEntries: { slug: string; updatedAt?: string }[] = products.map((p) => ({
+    slug: p.slug,
+    updatedAt: p.updatedAt,
   }));
 
-  const staticRoutes = [
+  try {
+    const liveProducts = await getPublishedProducts();
+    if (liveProducts && liveProducts.length > 0) {
+      const merged = new Map<string, { slug: string; updatedAt?: string }>();
+      for (const p of productEntries) merged.set(p.slug, p);
+      for (const lp of liveProducts) {
+        if (lp.slug) merged.set(lp.slug, { slug: lp.slug, updatedAt: lp.updatedAt });
+      }
+      productEntries = Array.from(merged.values());
+    }
+  } catch {
+    // Fallback to static products
+  }
+
+  const productRoutes: MetadataRoute.Sitemap = productEntries.map((product) => ({
+    url: `${SITE_URL}/products/${product.slug}`,
+    lastModified: product.updatedAt ? new Date(product.updatedAt) : now,
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
+  const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
-      lastModified: buildDate,
-      changeFrequency: 'daily' as const,
+      url: SITE_URL,
+      lastModified: now,
+      changeFrequency: 'daily',
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/products`,
-      lastModified: buildDate,
-      changeFrequency: 'weekly' as const,
+      url: `${SITE_URL}/products`,
+      lastModified: now,
+      changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/about`,
-      lastModified: buildDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
+      url: `${SITE_URL}/about`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.75,
     },
     {
-      url: `${baseUrl}/quality`,
-      lastModified: buildDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
+      url: `${SITE_URL}/quality`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.75,
     },
     {
-      url: `${baseUrl}/contact`,
-      lastModified: buildDate,
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
+      url: `${SITE_URL}/contact`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.85,
     },
     {
-      url: `${baseUrl}/privacy-policy`,
-      lastModified: buildDate,
-      changeFrequency: 'yearly' as const,
+      url: `${SITE_URL}/privacy-policy`,
+      lastModified: now,
+      changeFrequency: 'yearly',
       priority: 0.3,
     },
   ];

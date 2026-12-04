@@ -1,11 +1,15 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { companyConfig } from '@/data/company';
 
-export const metadata = {
-  title: 'Privacy Policy — STERLING EXIM',
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
   description:
     'Commercial privacy policy regarding business data collection, inquiry handling, and international trade communications for STERLING EXIM.',
+  alternates: {
+    canonical: '/privacy-policy',
+  },
 };
 
 export default function PrivacyPolicyPage() {

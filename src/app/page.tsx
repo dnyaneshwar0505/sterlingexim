@@ -11,22 +11,38 @@ import {
   Sliders,
   FileCheck,
 } from 'lucide-react';
+import type { Metadata } from 'next';
 import HeroSection from '@/components/HeroSection';
 import TrustBar from '@/components/TrustBar';
 import HomeProductGrid from '@/components/HomeProductGrid';
 import EnquiryForm from '@/components/EnquiryForm';
 import FAQAccordion from '@/components/FAQAccordion';
+import JsonLd from '@/components/JsonLd';
 import { products } from '@/data/products';
+import { HOMEPAGE_FAQS } from '@/data/faqs';
+import { buildFaqJsonLd } from '@/lib/seo';
 
-export const metadata = {
-  title: 'STERLING EXIM — Premium International Towel Sourcing & Global Trade',
+export const metadata: Metadata = {
+  title: {
+    absolute: 'STERLING EXIM — 100% Cotton Bath Towel Exporter & Wholesale Supplier India',
+  },
   description:
-    'The Right Towels. The Right Supply Partner. Sourcing and exporting 100% natural cotton bath towels, luxury dobby collections, and commercial terry linens for B2B buyers worldwide.',
+    'The Right Towels. The Right Supply Partner. Sourcing and exporting 100% natural cotton bath towels (400 GSM & 500 GSM), luxury dobby collections, and hotel terry linens worldwide.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'STERLING EXIM — 100% Cotton Bath Towel Exporter & Wholesale Supplier',
+    description:
+      'International B2B cotton bath towel supplier and exporter from India serving hotels, distributors, and retail chains globally.',
+    url: '/',
+  },
 };
 
 export default function HomePage() {
   return (
     <div className="flex flex-col bg-[#0E0F0E] text-[#F5F5F7]">
+      <JsonLd data={buildFaqJsonLd(HOMEPAGE_FAQS)} />
       {/* =========================================================================
           1. HERO SECTION (LOGO THEME NOIR & BURNISHED GOLD)
       ========================================================================= */}

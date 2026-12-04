@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import ProductDetailWrapper from '@/components/ProductDetailWrapper';
+import JsonLd from '@/components/JsonLd';
 import { products } from '@/data/products';
 import { getProductBySlug, adminProductToPublicProduct } from '@/lib/productStore';
+import { buildProductJsonLd, buildBreadcrumbJsonLd } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -28,16 +30,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!product) {
     return {
-      title: 'Product Not Found | STERLING EXIM',
+      title: 'Product Not Found',
+      robots: { index: false, follow: false },
     };
   }
 
   return {
-    title: `${product.name} | STERLING EXIM`,
+    title: `${product.name} (${product.gsm} GSM)`,
     description: product.shortDescription,
+    keywords: [
+      product.name,
+      `${product.gsm} GSM bath towel`,
+      `wholesale ${product.category}`,
+      '100% cotton terry towel exporter India',
+    ],
+    alternates: {
+      canonical: `/products/${product.slug}`,
+    },
     openGraph: {
       title: `${product.name} | STERLING EXIM`,
       description: product.shortDescription,
+      url: `/products/${product.slug}`,
       images: [
         {
           url: product.heroImage,
@@ -61,5 +74,21 @@ export default async function ProductDetailPage({ params }: PageProps) {
     }
   }
 
-  return <ProductDetailWrapper initialProduct={product} slug={slug} />;
+  return (
+    <>
+      {product && (
+        <JsonLd
+          data={[
+            buildProductJsonLd(product),
+            buildBreadcrumbJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'Products', path: '/products' },
+              { name: product.name, path: `/products/${product.slug}` },
+            ]),
+          ]}
+        />
+      )}
+      <ProductDetailWrapper initialProduct={product} slug={slug} />
+    </>
+  );
 }

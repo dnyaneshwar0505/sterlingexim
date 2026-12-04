@@ -1,18 +1,35 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck, Globe, Users, CheckCircle2, FileCheck } from 'lucide-react';
-import { companyConfig } from '@/data/company';
+import { ArrowRight, ShieldCheck, Globe, Users, CheckCircle2 } from 'lucide-react';
+import JsonLd from '@/components/JsonLd';
+import { buildBreadcrumbJsonLd } from '@/lib/seo';
 
-export const metadata = {
-  title: 'About Us — International Towel Trade & Sourcing | STERLING EXIM',
+export const metadata: Metadata = {
+  title: 'About Us — International Towel Trade & Sourcing',
   description:
-    'Learn about STERLING EXIM, our commitment to 100% natural cotton towel sourcing, international export readiness, and relationship-driven B2B partnerships.',
+    'Learn about STERLING EXIM, our commitment to 100% natural cotton towel sourcing from India, international export readiness, and relationship-driven B2B partnerships.',
+  alternates: {
+    canonical: '/about',
+  },
+  openGraph: {
+    title: 'About STERLING EXIM — International Towel Trade & Sourcing',
+    description:
+      'Specialized international cotton towel sourcing, quality verification, and export house serving global B2B buyers.',
+    url: '/about',
+  },
 };
 
 export default function AboutPage() {
   return (
     <div className="bg-[#F8F6F1] py-12 sm:py-20">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'About Us', path: '/about' },
+        ])}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center space-x-2 text-xs text-[#8E7F6C] mb-8">
