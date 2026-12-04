@@ -33,7 +33,7 @@ export default function AdminLoginPage() {
   // Reset Password Modal state
   const [isResetModalOpen, setIsResetModalOpen] = useState(false);
   const [resetMode, setResetMode] = useState<'current' | 'otp'>('current');
-  const [resetEmail, setResetEmail] = useState('sterlingexim01@gmail.com');
+  const [resetEmail, setResetEmail] = useState('');
   const [resetCurrentPwd, setResetCurrentPwd] = useState('');
   const [resetNewPwd, setResetNewPwd] = useState('');
   const [resetConfirmPwd, setResetConfirmPwd] = useState('');
@@ -72,14 +72,8 @@ export default function AdminLoginPage() {
     }
   };
 
-  const handleUseDefaultCredentials = () => {
-    setEmail('sterlingexim01@gmail.com');
-    setPassword('Sterling@Exim2026!');
-    setErrorMessage('');
-  };
-
   const openResetModal = () => {
-    setResetEmail(email.trim() || 'sterlingexim01@gmail.com');
+    setResetEmail(email.trim());
     setResetCurrentPwd('');
     setResetNewPwd('');
     setResetConfirmPwd('');
@@ -319,22 +313,8 @@ export default function AdminLoginPage() {
             </div>
           </form>
 
-          {/* Quick-Fill Demonstration Helper */}
-          <div className="mt-6 pt-5 border-t border-[#2C2E2C] text-center">
-            <p className="text-[11px] text-[#8E7F6C] mb-2">
-              Default Executive Credentials:
-            </p>
-            <button
-              type="button"
-              onClick={handleUseDefaultCredentials}
-              className="text-xs text-[#A88B68] hover:text-[#D8C8B2] underline font-medium transition-colors"
-            >
-              Autofill Owner Credentials (sterlingexim01@gmail.com)
-            </button>
-          </div>
-
           {/* Database Mode Status */}
-          <div className="mt-4 pt-3 border-t border-[#232423] flex items-center justify-between text-[10px] text-[#8E7F6C]">
+          <div className="mt-6 pt-4 border-t border-[#232423] flex items-center justify-between text-[10px] text-[#8E7F6C]">
             <span>Database Backend:</span>
             <span className="inline-flex items-center gap-1 font-semibold text-[#D8C8B2]">
               <span className={`w-1.5 h-1.5 rounded-full ${supabaseActive ? 'bg-emerald-500' : 'bg-[#A88B68]'}`} />
