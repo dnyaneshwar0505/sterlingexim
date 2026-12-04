@@ -36,7 +36,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${product.name} (${product.gsm} GSM)`,
+    title: {
+      absolute: `${product.name} | STERLING EXIM`,
+    },
     description: product.shortDescription,
     keywords: [
       product.name,
